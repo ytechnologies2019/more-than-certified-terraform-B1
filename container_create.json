@@ -1,0 +1,105 @@
+{
+  "attach" = false
+  "bridge" = ""
+  "capabilities" = toset([])
+  "cgroup_parent" = tostring(null)
+  "cgroupns_mode" = tostring(null)
+  "command" = tolist([
+    "node",
+    "src/index.js",
+  ])
+  "container_logs" = tostring(null)
+  "container_read_refresh_timeout_milliseconds" = 15000
+  "cpu_period" = tonumber(null)
+  "cpu_quota" = tonumber(null)
+  "cpu_set" = ""
+  "cpu_shares" = 0
+  "cpus" = tostring(null)
+  "destroy_grace_seconds" = tonumber(null)
+  "device_cgroup_rules" = toset(null) /* of string */
+  "device_read_bps" = toset([])
+  "device_read_iops" = toset([])
+  "device_requests" = toset([])
+  "device_write_bps" = toset([])
+  "device_write_iops" = toset([])
+  "devices" = toset([])
+  "dns" = toset(null) /* of string */
+  "dns_opts" = toset(null) /* of string */
+  "dns_search" = toset(null) /* of string */
+  "domainname" = ""
+  "entrypoint" = tolist([
+    "docker-entrypoint.sh",
+  ])
+  "env" = toset([])
+  "exit_code" = tonumber(null)
+  "gpus" = tostring(null)
+  "group_add" = toset(null) /* of string */
+  "healthcheck" = tolist(null) /* of object */
+  "host" = toset([])
+  "hostname" = "58097bac547c"
+  "id" = "58097bac547cc5d852eff7f7a031250fa47849727170591789688ee5bab82ece"
+  "image" = "sha256:615bad4e4a5a79e938f635338a9ee15d29cbbe216c10c5ad11df1491c6171b9a"
+  "init" = false
+  "ipc_mode" = "private"
+  "labels" = toset([])
+  "log_driver" = "json-file"
+  "log_opts" = tomap(null) /* of string */
+  "logs" = false
+  "max_retry_count" = 0
+  "memory" = 0
+  "memory_reservation" = 0
+  "memory_swap" = 0
+  "mounts" = toset([])
+  "must_run" = true
+  "name" = "to-do-app"
+  "network_data" = tolist([
+    {
+      "gateway" = "172.17.0.1"
+      "global_ipv6_address" = ""
+      "global_ipv6_prefix_length" = 0
+      "ip_address" = "172.17.0.3"
+      "ip_prefix_length" = 16
+      "ipv6_gateway" = ""
+      "mac_address" = "1a:03:e1:1b:a4:ed"
+      "network_name" = "bridge"
+    },
+  ])
+  "network_mode" = "bridge"
+  "networks_advanced" = toset([])
+  "pid_mode" = tostring(null)
+  "platform" = "linux"
+  "ports" = tolist([
+    {
+      "external" = 3000
+      "internal" = 3000
+      "ip" = "0.0.0.0"
+      "protocol" = "tcp"
+    },
+  ])
+  "privileged" = false
+  "publish_all_ports" = false
+  "read_only" = false
+  "remove_volumes" = true
+  "restart" = "no"
+  "rm" = false
+  "runtime" = "runc"
+  "security_opts" = toset([])
+  "shm_size" = 64
+  "start" = true
+  "stdin_open" = false
+  "stop_signal" = ""
+  "stop_timeout" = 0
+  "storage_opts" = tomap(null) /* of string */
+  "sysctls" = tomap(null) /* of string */
+  "timeouts" = null /* object */
+  "tmpfs" = tomap(null) /* of string */
+  "tty" = false
+  "ulimit" = toset([])
+  "upload" = toset([])
+  "user" = ""
+  "userns_mode" = ""
+  "volumes" = toset([])
+  "wait" = false
+  "wait_timeout" = 60
+  "working_dir" = "/app"
+}
