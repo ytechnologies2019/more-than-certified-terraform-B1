@@ -11,19 +11,20 @@ provider "docker" {
   host = "unix:///var/run/docker.sock"
 }
 
-#Random String1 (xylp)
-resource "random_string" "random_name" {
-    length   = 4
-    special  = false 
-    lower    = true 
-    upper    = false
-}
 
-#Random String1 (xylp)
-resource "random_string" "random_name2" {
+#Variables 
+variable  "container_count" {
+  description = "Number of containers to create"
+  type  = number 
+  default = 2
+} 
+
+
+#Random String
+resource "random_string" "random_name" {
+    count    = var.container_count
     length   = 4
     special  = false 
-    lower    = true 
     upper    = false
 }
 
@@ -34,24 +35,16 @@ resource "docker_image" "to-do-app" {
 
 # Create a container
 resource "docker_container" "to-do-container" {
+  count = var.container_count
   image = docker_image.to-do-app.image_id
-  name  = join("-", ["to-do-app" , random_string.random_name.id])
+  name  = join("-", ["to-do-app" , random_string.random_name[count.index].id])
   ports {
     internal = 3000
-    #external = 3000
+    external = 3000 + count.index
   }
 }
 
-resource "docker_container" "to-do-container2" {
-  image = docker_image.to-do-app.image_id
-  name  = join("-", ["to-do-app" , random_string.random_name2.id])
-  ports {
-    internal = 3000
-    #external = 3000
-  }
-}
-
-output "container_information" {
-  value = join (" ", [docker_container.to-do-container.name , join(":" , [docker_container.to-do-container.network_data[0].ip_address , docker_container.to-do-container.ports[0].external])])
+ output "container_information" {
+   value = [for i in docker_container.to-do-container : join("->", [i.name, i.network_data[0].ip_address, i.ports[0].external])]
 }
 

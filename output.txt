@@ -1,0 +1,2 @@
+[for i in docker_container.to-do-container[*]: i.network_data[0]["ip_address"]]
+[for i in docker_container.to-do-container[*]: i.ports[0]["external"]]
