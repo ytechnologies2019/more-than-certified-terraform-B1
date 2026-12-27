@@ -1,15 +1,9 @@
-terraform {
-  required_providers {
-    docker = {
-      source  = "kreuzwerker/docker"
-      version = "4.7.0"
-    }
-  }
+
+locals {
+  container_image = terraform.workspace == "prod" ? var.container_image.prod : var.container_image.stg
+  container_ports = terraform.workspace == "prod" ? var.external_port : var.stg_external_port
 }
 
-provider "docker" {
-  host = "unix:///var/run/docker.sock"
-}
 
 #Random String
 resource "random_string" "random_name" {
@@ -21,17 +15,17 @@ resource "random_string" "random_name" {
 
 #Image Pull
 resource "docker_image" "to-do-app" {
-  name = "thihathura/to-do-app:latest"
+  name = local.container_image
 }
 
 # Create a container
 resource "docker_container" "to-do-container" {
   count = var.container_count
   image = docker_image.to-do-app.image_id
-  name  = join("-", ["to-do-app", random_string.random_name[count.index].id])
+  name  = join("-", ["to-do-app", random_string.random_name[count.index].id, terraform.workspace])
   ports {
     internal = var.internal_port
-    external = var.external_port + count.index
+    external = local.container_ports + count.index
   }
 
   volumes {
@@ -39,8 +33,3 @@ resource "docker_container" "to-do-container" {
     container_path = "/etc/todos"
   }
 }
-
-output "container_information" {
-  value = [for i in docker_container.to-do-container : join("->", [i.name, i.network_data[0].ip_address, i.ports[0].external])]
-}
-
